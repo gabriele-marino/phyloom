@@ -40,13 +40,13 @@ class ExponentialHazard(Hazard):
     upper limit on cumulative hazard.
 
     Args:
-        rate: The base rate :math:`r`, which must be positive.
+        rate: The base rate :math:`r`, which must be non-negative.
         decay: The exponential decay parameter :math:`d`.
     """
 
     def __init__(self, rate: float, decay: float):
-        if rate <= 0:
-            raise ValueError(f"Rate must be positive (got rate={rate}).")
+        if rate < 0:
+            raise ValueError(f"Rate must be non-negative (got rate={rate}).")
 
         self._rate = rate
         self._decay = decay

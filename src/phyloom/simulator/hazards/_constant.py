@@ -22,12 +22,12 @@ class ConstantHazard(Hazard):
        H^{-1}(t_0,c) = t_0 + \frac{c}{r}.
 
     Args:
-        rate: The constant event rate :math:`r`, which must be positive.
+        rate: The constant event rate :math:`r`, which must be non-negative.
     """
 
     def __init__(self, rate: float):
-        if rate <= 0:
-            raise ValueError(f"Rate must be positive (got rate={rate}).")
+        if rate < 0:
+            raise ValueError(f"Rate must be non-negative (got rate={rate}).")
         self._rate = rate
 
     def invert(self, t0: float, threshold: float) -> float | None:
